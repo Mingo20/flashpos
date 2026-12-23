@@ -1,4 +1,4 @@
-/* FácilPOS · landing 5.0 */
+/* FácilPOS · landing 6.0 · iconos propios */
 @font-face{font-family:"Bricolage";src:url("fonts/bricolage.woff2") format("woff2");font-weight:200 800;font-display:swap}
 :root{
   --selva:#04170E;--selva-2:#072317;--selva-3:#0B3322;
@@ -224,3 +224,48 @@ body{overflow-x:clip}
   .plan{padding:30px 22px}
   .plan .monto{font-size:38px}
 }
+
+
+/* ---------- ICONOS PROPIOS ---------- */
+.ic{width:22px;height:22px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;
+    stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:-.28em}
+.tags span{display:inline-flex;align-items:center;gap:7px}
+.tags .ic{width:16px;height:16px;stroke-width:1.9}
+.fc .num .ic,.fc .num svg{width:23px;height:23px}
+.fc .num{display:flex;align-items:center;justify-content:center}
+.p3 .n .ic{width:21px;height:21px}
+.p3 .n{display:flex;align-items:center;justify-content:center}
+.dg h3{display:flex;align-items:center;gap:9px}
+.dg h3 .ic{width:20px;height:20px;color:var(--vivo)}
+.px h3{display:flex;align-items:center;gap:9px}
+.px h3 .ic{width:19px;height:19px;color:var(--vivo)}
+
+/* ---------- PRECIOS: tres planes ---------- */
+.precios{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan.mid{border:1.5px solid rgba(31,157,92,.55);box-shadow:0 18px 44px rgba(11,143,95,.14)}
+.plan.top{background:linear-gradient(180deg,#04170E,#0B3322);color:#fff}
+.plan.top h3,.plan.top .monto{color:#fff}
+.plan.top .monto small{color:#a9cdbb}
+.plan.top .sub{color:#bfe0cf}
+.plan.top ul li{color:#dff2e8;border-color:rgba(255,255,255,.1)}
+.plan.top .et{background:rgba(255,106,19,.16);color:#ffb27a;border-color:rgba(255,106,19,.35)}
+.nota-plan{text-align:center;font-size:13px;color:var(--gris);margin-top:22px;max-width:640px;margin-left:auto;margin-right:auto}
+@media(max-width:980px){.precios{grid-template-columns:1fr;max-width:460px;margin:0 auto}}
+
+/* ---------- LEGAL Y CONTABLE ---------- */
+.legal{background:linear-gradient(180deg,var(--crema),#fff)}
+.legal-g{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.lg{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:28px 26px;
+    box-shadow:0 10px 30px rgba(6,32,20,.05);transition:transform .25s,box-shadow .25s}
+.lg:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(6,32,20,.09)}
+.lg-i{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+      background:rgba(31,157,92,.1);color:var(--g-d);margin-bottom:16px}
+.lg-i .ic{width:24px;height:24px;stroke-width:1.8}
+.lg h3{font-family:var(--display);font-size:20px;margin-bottom:9px;color:var(--tinta)}
+.lg p{color:var(--gris);font-size:15px;line-height:1.6}
+.legal-cta{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;
+           margin-top:26px;padding:26px 30px;border-radius:var(--r);
+           background:var(--selva);color:#fff}
+.legal-cta h3{font-family:var(--display);font-size:21px;margin-bottom:6px}
+.legal-cta p{color:#a9cdbb;font-size:14.5px}
+@media(max-width:860px){.legal-g{grid-template-columns:1fr}.legal-cta{flex-direction:column;align-items:flex-start}}
