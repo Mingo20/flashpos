@@ -1,4 +1,4 @@
-/* FlashPOS · landing 4.0 · interacciones con intención (respetan "reducir movimiento") */
+/* FácilPOS · landing 4.0 · interacciones con intención (respetan "reducir movimiento") */
 (function () {
   "use strict";
   var doc = document;
