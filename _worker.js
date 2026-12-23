@@ -11,6 +11,8 @@ const NUEVO = 'F\u00E1cilPOS';
 const PROTEGIDO = 'FlashPOS Comprobantes';
 const SALVAVIDAS = '\u0000CARPETA_DRIVE\u0000';
 
+const LOGOS = new Set(['/img/logo-96.png', '/img/logo-192.png', '/img/logo-512.png', '/img/logo-maskable-512.png']);
+
 const TIPOS = /text\/html|javascript|ecmascript|application\/json|text\/css|webmanifest|text\/plain/i;
 
 function rebautizar(texto) {
@@ -27,6 +29,18 @@ export default {
 
     if (ruta === '/landing') return Response.redirect(url.origin + '/landing/', 301);
     if (ruta.startsWith('/landing/')) return env.ASSETS.fetch(request);
+
+    /* Logo nuevo de FácilPOS: estos iconos se sirven desde este proyecto
+       (la app los referencia como img/logo-*.png) y no desde el origen. */
+    if (LOGOS.has(ruta)) {
+      const r = await env.ASSETS.fetch(request);
+      if (r.status === 200) {
+        const h = new Headers(r.headers);
+        h.set('cache-control', 'public, max-age=0, must-revalidate');
+        h.set('x-facilpos', 'logo');
+        return new Response(r.body, { status: 200, headers: h });
+      }
+    }
 
     const cabeceras = new Headers(request.headers);
     cabeceras.set('host', 'produpos.pages.dev');
