@@ -23,12 +23,38 @@
 
   /* aparición al entrar en pantalla */
   var items = [].slice.call(doc.querySelectorAll(".rv"));
+  /* Solo se oculta lo que aun no se ve. El contenido nace visible: si algo falla,
+     la pagina se lee igual. */
+  items.forEach(function (n) {
+    var r = n.getBoundingClientRect();
+    if (r.top > (window.innerHeight || 800) * 0.92) n.classList.add("rv-off");
+  });
   if (reducido || !("IntersectionObserver" in window)) {
-    items.forEach(function (n) { n.classList.add("on"); });
+    items.forEach(function (n) { n.classList.add("on"); n.classList.remove("rv-off"); });
   } else {
+    /* Red de seguridad: si el observador no dispara (navegador antiguo, iframe,
+       ahorro de bateria), nada puede quedarse invisible. Revela lo que ya esta
+       en pantalla y, si a los 4 s no se revelo nada, muestra todo. */
+    function revelarVisibles() {
+      var alto = window.innerHeight || 800;
+      items.forEach(function (n) {
+        if (n.classList.contains("on")) return;
+        var r = n.getBoundingClientRect();
+        if (r.top < alto - 40 && r.bottom > 0) { n.classList.add("on"); n.classList.remove("rv-off"); }
+      });
+    }
+    setTimeout(revelarVisibles, 1200);
+    setTimeout(function () {
+      if (!items.some(function (n) { return n.classList.contains("on"); })) {
+        items.forEach(function (n) { n.classList.add("on"); n.classList.remove("rv-off"); });
+      }
+    }, 4000);
+    window.addEventListener("scroll", revelarVisibles, { passive: true });
+    window.addEventListener("resize", revelarVisibles, { passive: true });
+
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); }
+        if (e.isIntersecting) { e.target.classList.add("on"); e.target.classList.remove("rv-off"); io.unobserve(e.target); }
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
     items.forEach(function (n, i) {

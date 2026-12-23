@@ -41,16 +41,18 @@ a{color:inherit;text-decoration:none}
 /* hero */
 .hero{position:relative;background:radial-gradient(1200px 700px at 78% -10%,#0f5a3a 0%,transparent 60%),radial-gradient(900px 600px at -10% 110%,rgba(255,106,19,.22) 0%,transparent 55%),var(--selva);color:#fff;padding:150px 0 110px;overflow:hidden}
 .hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
-.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.hero .wrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;gap:48px}
+.hero-txt{display:flex;flex-direction:column;align-items:center;max-width:860px}
+.hero .pill{margin-left:auto;margin-right:auto}
 .pill{display:inline-flex;align-items:center;gap:9px;background:rgba(43,245,140,.12);border:1px solid rgba(43,245,140,.3);color:var(--vivo-2);padding:7px 16px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:24px}
 .pill i{width:8px;height:8px;border-radius:50%;background:var(--vivo);box-shadow:0 0 0 4px rgba(43,245,140,.25);animation:pulso 2s infinite}
 @keyframes pulso{50%{box-shadow:0 0 0 9px rgba(43,245,140,0)}}
 .hero h1{font-family:var(--display);font-size:clamp(40px,6.4vw,76px);line-height:1.02;font-weight:800;letter-spacing:-.035em}
 .hero h1 em{font-style:normal;background:linear-gradient(95deg,var(--vivo),var(--vivo-2) 55%,#ffd2b0);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.l{margin:26px 0 34px;font-size:clamp(17px,2vw,20px);color:#bfe0cf;max-width:560px}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:14px}
-.hero .nota{margin-top:22px;font-size:13.5px;color:#8fb8a2}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.hero p.l{margin:26px auto 34px;font-size:clamp(17px,2vw,20px);color:#bfe0cf;max-width:660px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.hero .nota{margin-top:22px;font-size:13.5px;color:#8fb8a2;text-align:center}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px;justify-content:center}
 .tags span{font-size:12.5px;padding:6px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.16);color:#cfe9dc;background:rgba(255,255,255,.04)}
 
 /* telefono */
@@ -175,10 +177,12 @@ footer a:hover{color:var(--vivo)}
 footer .fm{display:flex;gap:22px;flex-wrap:wrap}
 
 /* animacion de entrada */
-html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
-.rv.on{opacity:1;transform:none}
+/* visible por defecto: si el JS falla o el observador no dispara, el contenido SIEMPRE se ve */
+.rv{opacity:1;transform:none;transition:opacity .7s,transform .7s}
+html.js .rv.rv-off{opacity:0;transform:translateY(26px)}
+html.js .rv.rv-off.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.fila,.pill i{animation:none}}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero{padding:120px 0 80px}.tel{transform:none;margin-top:20px}}
+@media(max-width:900px){.hero{padding:120px 0 80px}.tel{transform:none;margin-top:8px}}
 
 html,body{max-width:100%}
 body{overflow-x:clip}
