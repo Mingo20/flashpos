@@ -1,0 +1,276 @@
+/* ============================================================================
+   FácilPOS · capa de acabado premium (v209)
+   Solo presentacion: no cambia logica, datos ni flujos. Se carga al final para
+   afinar lo que ya existe sin reescribirlo.
+   ========================================================================== */
+
+:root{
+  --pp-sp-1:4px; --pp-sp-2:8px; --pp-sp-3:12px; --pp-sp-4:16px; --pp-sp-5:24px; --pp-sp-6:32px;
+  --pp-r-sm:12px; --pp-r:16px; --pp-r-lg:20px; --pp-r-xl:26px;
+  --pp-sh-1:0 1px 2px #0b141c0a, 0 1px 1px #0b141c05;
+  --pp-sh-2:0 2px 4px #0b141c0a, 0 8px 20px -12px #0b141c24;
+  --pp-sh-3:0 12px 32px -12px #0b141c2e, 0 2px 6px #0b141c0d;
+  --pp-sh-foco:0 0 0 3px #1f9d5c2e;
+  --pp-ease:cubic-bezier(.22,.9,.3,1);
+  --pp-dur:.18s;
+  --pp-hair:#e6eaee;
+  --pp-tinta:#0b141c;
+  --pp-tenue:#5f6b76;
+}
+
+/* ---------- 1 · correccion: la barra de busqueda nunca empuja el filtro fuera ---------- */
+.searchrow{display:flex;align-items:center;gap:10px;min-width:0}
+.searchrow .search{flex:1 1 auto;min-width:0;width:auto!important;max-width:none!important}
+.searchrow .fbtn,.searchrow .search>button{flex:0 0 44px}
+@media (max-width:767px){
+  .stickbar .searchrow .search,.av-bar .search{width:auto!important;flex:1 1 auto!important}
+  .stickbar .searchrow .fbtn,.av-bar .fbtn{flex:0 0 42px!important;width:42px!important}
+}
+
+/* ---------- 2 · tipografia: numeros alineados y jerarquia mas clara ---------- */
+body{font-feature-settings:"cv02","cv03","cv04","ss01";text-rendering:optimizeLegibility}
+#vTot,#vSub,#vIt,.tot b,.money,.kpi b,.an-kpi b,.ord b,.aviso b,
+.pw-line .p,.row .p,.row .q,.totales b,.precio,.ticket b{font-variant-numeric:tabular-nums}
+h1,h2,h3,.tick-h span,.cfg-tt b{letter-spacing:-.01em}
+.tick-h span,.cat-global b,.id-pill{letter-spacing:.06em}
+p,.cnt,.nota-global{line-height:1.5}
+
+/* ---------- 3 · controles: area tactil comoda y foco visible ---------- */
+button,.fbtn,.ibtn,.act .n,.act .c,.act .act-plus,.mnu,.cfg-card,.fopt,.pcard,.sw{ -webkit-tap-highlight-color:transparent }
+button:focus-visible,.fbtn:focus-visible,.ibtn:focus-visible,.pcard:focus-visible,
+input:focus-visible,select:focus-visible,a:focus-visible,.mnu:focus-visible{
+  outline:none;box-shadow:var(--pp-sh-foco);border-radius:12px}
+@media (hover:none){
+  .ibtn,.fbtn{min-width:44px;min-height:44px}
+  .fopt{min-height:46px}
+  .act .n,.act .c{min-height:52px}
+}
+/* puntero fino: realce contenido, sin saltos */
+@media (hover:hover){
+  .pcard,.cfg-card,.ord,.aviso,.mnu,.kpi,.an-kpi{transition:transform var(--pp-dur) var(--pp-ease),box-shadow var(--pp-dur) var(--pp-ease),border-color var(--pp-dur) var(--pp-ease)}
+  .pcard:hover,.cfg-card:hover{transform:translateY(-2px);box-shadow:var(--pp-sh-3)}
+  .ord:hover,.aviso:hover{border-color:#cfd8df;box-shadow:var(--pp-sh-2)}
+  .mnu:hover{background:#f3f6f8}
+  .fbtn:hover{background:#eef2f4}
+}
+button:active,.pcard:active,.cfg-card:active{transition-duration:.08s}
+
+/* ---------- 4 · switches: solo color, la geometria la manda app.css ---------- */
+.sw{background:#cfd6dc}
+.sw.on{background:var(--g,#1f9d5c)!important}
+.sw::after{background-color:#fff!important}
+.sw:focus-visible{box-shadow:var(--pp-sh-foco)}
+.pc-sw-it{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--pp-tenue)}
+.cs-vb-sw{letter-spacing:.06em}
+
+/* ---------- 5 · tarjetas y superficies ---------- */
+.card,.tick,.ord,.aviso,.cfg-card,.kpi,.an-kpi,.cat-global,.id-hero,.dlg-c,.sheet-in{
+  box-shadow:var(--pp-sh-1)}
+.card,.ord,.aviso,.cfg-card,.cat-global{border-color:var(--pp-hair)}
+.tick{border-color:var(--pp-hair);box-shadow:var(--pp-sh-2)}
+
+/* ---------- 6 · cabecera y barras ---------- */
+#top{background:color-mix(in srgb,var(--card,#fff) 88%,transparent);backdrop-filter:saturate(1.2) blur(10px)}
+@supports not (backdrop-filter:blur(2px)){#top{background:var(--card,#fff)}}
+.stickbar,.av-bar{background:color-mix(in srgb,var(--bg,#f6f8fa) 92%,transparent);backdrop-filter:blur(6px)}
+
+/* ---------- 7 · entradas de texto ---------- */
+input,select,textarea{transition:box-shadow var(--pp-dur) var(--pp-ease),border-color var(--pp-dur) var(--pp-ease)}
+input::placeholder,textarea::placeholder{color:#95a1ab}
+.search{border-radius:14px}
+
+/* ---------- 8 · modales y hojas: entrada firme, sin rebote ---------- */
+@keyframes ppSube{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes ppFunde{from{opacity:0}to{opacity:1}}
+.sheet-in,.dlg-c{animation:ppSube .2s var(--pp-ease) both}
+.dlg-m,.sheet-m{animation:ppFunde .16s linear both;backdrop-filter:blur(3px)}
+
+/* ---------- 9 · desplazamiento fino ---------- */
+#view::-webkit-scrollbar,.tick::-webkit-scrollbar,.sheet-in::-webkit-scrollbar{width:8px;height:8px}
+#view::-webkit-scrollbar-thumb,.tick::-webkit-scrollbar-thumb{background:#cdd6dd;border-radius:8px}
+#view::-webkit-scrollbar-thumb:hover{background:#b8c4cd}
+#view{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* ---------- 10 · estados vacios legibles y centrados ---------- */
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  text-align:center;padding:32px 16px;color:var(--pp-tenue)}
+.empty svg{width:28px;height:28px;opacity:.5}
+
+/* ---------- 11 · tablet y telefono: densidad equilibrada ---------- */
+@media (max-width:1023px){
+  .kpis{gap:10px}
+  .cfg-card{padding:14px}
+}
+@media (max-width:420px){
+  .stickbar,.av-bar{padding-top:10px;padding-bottom:10px}
+  .tick-h span{font-size:9.5px}
+  .act .n,.act .c{font-size:12.5px;letter-spacing:.04em}
+}
+
+/* ---------- 12 · area tactil real de 44px en tablets y telefonos ---------- */
+@media (max-width:1023px),(pointer:coarse){
+  .ibtn{min-width:44px;min-height:44px}
+  .fbtn{min-width:44px;min-height:44px}
+  .pc-sw-it{padding:8px 4px;min-height:44px}
+  .cs-vb-sw{padding:8px 2px;min-height:44px}
+  .cs-cat{min-height:76px}
+  .fopt{min-height:46px}
+}
+
+/* ===== v210 · ajustes pedidos por el dueno ===== */
+/* 1 · Panel sin la linea bajo el encabezado */
+body.panel-view #top{border-bottom:0}
+/* 2 · fila de categorias: sin separador vertical y con el mismo aire entre todos */
+.cs-cats > .cs-cat:first-child::after{display:none!important}
+.cs-cats > .cs-cat:first-child{padding-right:0!important;margin-right:0!important;box-shadow:none!important}
+.cs-cats{gap:8px!important}
+body.panel-view .pw-cats{gap:8px!important}
+/* 4 · encabezado del talonario un poco mas grande, con la misma rejilla */
+.tick-h{font-size:17.5px!important}
+@media (max-width:420px){ .tick-h{font-size:16.5px!important} }
+/* 5 · cabecera del menu con logo y nombre */
+.mnu-head{gap:10px}
+.mnu-logo{border-radius:9px;flex:none;object-fit:cover}
+.mnu-head h2{margin:0;font-size:19px;letter-spacing:-.01em}
+/* 9 · sin la linea gris bajo los buscadores */
+.stickbar,.av-bar{border-bottom:0!important;box-shadow:none!important}
+.stickbar.pegada,#view > .stickbar.pegada{border-bottom:0!important}
+
+/* ===== v211 · Venta Flash y ajustes ===== */
+/* margen entre el boton fijo Todos y el primer filtro deslizable */
+.cs-cats > .cs-cat:first-child{margin-right:8px!important}
+body.panel-view .pw-cats > .pw-cat:first-child{margin-right:8px!important}
+/* senal sutil de que la pulsacion larga esta en curso */
+.pcard.flash-hold{border-color:var(--g)!important;box-shadow:0 0 0 3px #1f9d5c2e!important;transform:scale(.985)}
+.pcard.flash-hold .ph-anillo{border-color:var(--g)!important}
+@media (prefers-reduced-motion:reduce){ .pcard.flash-hold{transform:none} }
+
+/* foto ausente: marcador limpio en vez de un hueco blanco */
+.pcard img.sin-foto{opacity:0}
+.pcard:has(img.sin-foto)::before{content:"";position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(145deg,#eef3f1,#dde7e3)}
+/* mantener el dedo sobre una tarjeta no debe interpretarse como desplazamiento */
+.pcard{touch-action:manipulation}
+/* pulsacion larga: sin menu contextual ni seleccion del sistema */
+.pcard{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+
+/* ===== v213 · subtotal en tarjeta y rayo de Venta Flash ===== */
+/* subtotal arriba a la izquierda; la cantidad sigue arriba a la derecha */
+.pcard .sbadge{position:absolute;top:-7px;left:-7px;z-index:2;
+  padding:0 7px;height:23px;display:inline-flex;align-items:center;
+  border-radius:999px;background:#0B2545;color:#fff;font-style:normal;
+  font-size:11px;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums;
+  box-shadow:0 3px 8px -3px #0b254580}
+.pcard.sel .sbadge{background:#0B2545}
+@media (max-width:420px){ .pcard .sbadge{font-size:10px;height:21px;padding:0 6px} }
+
+/* rayo: mismo lenguaje que los switches, gris apagado y verde encendido */
+.cs-flash{flex:none;width:34px;height:34px;border-radius:11px;border:1.5px solid #d6dde3;
+  background:#eef2f4;color:#8a949e;display:grid;place-items:center;cursor:pointer;
+  transition:background .18s cubic-bezier(.22,.9,.3,1),color .18s,border-color .18s,transform .18s}
+.cs-flash.on{background:var(--g,#1f9d5c);border-color:transparent;color:#fff;
+  box-shadow:0 4px 12px -6px #1f9d5c99}
+.cs-flash:active{transform:scale(.94)}
+.cs-flash:focus-visible{outline:none;box-shadow:0 0 0 3px #1f9d5c33}
+@media (hover:hover){ .cs-flash:hover{border-color:#c2ccd4} .cs-flash.on:hover{filter:brightness(1.04)} }
+
+/* ===== v213 · selector de modo de facturacion ===== */
+.ecf-modo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 10px}
+@media (max-width:520px){ .ecf-modo{grid-template-columns:1fr} }
+.ecf-modo-b{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:16px;
+  padding:13px 14px;display:grid;gap:3px;cursor:pointer;transition:border-color .18s,box-shadow .18s,background .18s,transform .18s}
+.ecf-modo-b b{font-size:14px;color:var(--ink,#0b141c)}
+.ecf-modo-b span{font-size:12px;line-height:1.4;color:var(--mut,#6b7783)}
+.ecf-modo-b.on{border-color:var(--g,#1f9d5c);background:#f3fbf7;box-shadow:0 0 0 3px #1f9d5c1f}
+.ecf-modo-b.on b{color:#0B6B45}
+.ecf-modo-b:active{transform:scale(.99)}
+@media (hover:hover){ .ecf-modo-b:hover{border-color:#c8d2d9} }
+
+/* ===== v214 · ajustes pedidos ===== */
+/* 1 · subtotal en verde, igual que la etiqueta de cantidad */
+.pcard .sbadge,.pcard.sel .sbadge{background:var(--g,#1f9d5c);box-shadow:0 4px 10px -3px #1f9d5c66}
+/* 2 · rayo con la forma y el tamano del switch */
+.cs-flash{width:44px;height:26px;border-radius:999px;border-width:1.5px}
+.cs-flash svg{width:15px;height:15px}
+.cs-flash:active{transform:scale(.96)}
+/* 4 · la imagen de Todos ocupa el circulo como las demas categorias */
+.pw-cat .pw-cat-im img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+/* 3 · encabezados del talonario algo mas grandes, sin perder la rejilla */
+.tick-h{font-size:19px!important;letter-spacing:.07em!important}
+@media (max-width:420px){ .tick-h{font-size:17px!important} }
+
+/* ===== v215 · los tres switches de «Pega tu Lista» con icono y sin texto ===== */
+.cs-vb-sw > span{display:none!important}          /* fuera las etiquetas e-CF y STOCK */
+.cs-vb-sw{gap:0!important;min-height:0!important;padding:6px 0!important}
+.cs-vb-sw .sw{width:46px;height:28px!important}
+.cs-vb-sw .sw::after{width:20px;height:20px;top:2.5px;left:2.5px;
+  background-repeat:no-repeat;background-position:center;background-size:12px 12px}
+.cs-vb-sw .sw.on::after{left:22px}
+/* factura (e-CF) */
+#csItbis::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f6b76' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h12v18l-3-2-3 2-3-2-3 2z'/%3E%3Cpath d='M9 8h6M9 12h6'/%3E%3C/svg%3E")}
+/* producto (Stock) */
+#csStock::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f6b76' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8l9-5 9 5v8l-9 5-9-5z'/%3E%3Cpath d='M3 8l9 5 9-5M12 13v8'/%3E%3C/svg%3E")}
+/* rayo (Venta Flash) */
+#csFlash::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%235f6b76'%3E%3Cpath d='M13 2 4.5 13.5H10l-1 8.5 8.5-11.5H12l1-8.5z'/%3E%3C/svg%3E")}
+
+/* tamano exacto y icono del circulo en los tres switches */
+#csItbis,#csStock,#csFlash{width:46px!important;height:28px!important;flex:none}
+#csItbis::after,#csStock::after,#csFlash::after{
+  width:21px!important;height:21px!important;top:2px!important;left:2px!important;
+  background-repeat:no-repeat!important;background-position:center!important;
+  background-size:12px 12px!important;background-color:#fff!important}
+#csItbis.on::after,#csStock.on::after,#csFlash.on::after{left:21px!important}
+
+/* ===== v216 · auto imprimir y barra de cobro ===== */
+/* icono de impresora dentro del circulo del switch */
+#csAutoPrint::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f6b76' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 9V3h10v6'/%3E%3Crect x='4' y='9' width='16' height='8' rx='2'/%3E%3Cpath d='M7 17h10v4H7z'/%3E%3C/svg%3E")}
+
+/* 2 · barra de cobro un poco mas baja, sin tocar el area de los botones */
+.act{height:56px!important}
+.act .n,.act .c,.act .act-plus{min-height:46px}
+@media (max-width:420px){ .act{height:54px!important} }
+
+/* 3 · en tablet la barra va centrada y mas corta, sin tocar movil ni PC */
+@media (min-width:768px) and (max-width:1023px){
+  .act{left:auto!important;right:auto!important;transform:none!important;
+    width:min(92%,440px)!important;max-width:440px!important;margin:0 auto!important;
+    border-radius:20px!important;border:1px solid var(--line)!important;
+    bottom:calc(env(safe-area-inset-bottom) + 10px)!important;height:56px!important}
+  body.panel-view .act{bottom:calc(env(safe-area-inset-bottom) + var(--cs-peek,150px) + 8px)!important}
+}
+
+/* refuerzo: alto y centrado de la barra de cobro */
+body .act{height:56px!important;max-height:56px!important}
+body .act .n,body .act .c{min-height:46px!important}
+@media (min-width:768px) and (max-width:1023px){
+  body .act{left:0!important;right:0!important;transform:none!important;margin-left:auto!important;margin-right:auto!important;
+    width:min(92%,440px)!important;max-width:440px!important;border-radius:20px!important;
+    border:1px solid var(--line)!important;bottom:calc(env(safe-area-inset-bottom) + 10px)!important}
+}
+
+/* la barra del talonario en PC/movil tiene reglas propias: se ajusta con su misma especificidad */
+body.panel-view .act{height:56px!important;min-height:0!important;max-height:56px!important}
+body.panel-view .act .n,body.panel-view .act .c,body.panel-view .act .act-plus{min-height:44px!important}
+@media (min-width:768px) and (max-width:1023px){
+  body.panel-view .act{left:0!important;right:0!important;transform:none!important;margin-left:auto!important;margin-right:auto!important;
+    width:min(90%,420px)!important;max-width:420px!important;border-radius:20px!important;border:1px solid var(--line)!important}
+}
+
+/* ===== v217 · FácilPOS multiuso ===== */
+.tipo-item{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;margin:0 0 12px;background:#f1f4f6;border-radius:14px}
+.ti-b{border:0;background:transparent;border-radius:11px;padding:10px;font:inherit;font-size:13.5px;font-weight:700;color:#6b767f;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s}
+.ti-b.on{background:#fff;color:#0B6B45;box-shadow:0 1px 4px #0b141c1f}
+.campo-inv[hidden],.campo-serv[hidden]{display:none!important}
+.pcard.es-servicio .un{color:#0B6B45}
+
+.vende-box small{display:block;margin-top:6px;font-size:12px}
+.chips-cat{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.chip-c{border:1.5px solid var(--line);background:#fff;color:#4a5560;border-radius:999px;padding:7px 13px;font:inherit;font-size:12.5px;font-weight:700;cursor:default}
+.chip-c.on{background:#f3fbf7;border-color:var(--g,#1f9d5c);color:#0B6B45}
+button.chip-c{cursor:pointer;border-style:dashed;transition:background .18s,border-color .18s}
+button.chip-c:hover{background:#f6f8fa;border-color:#b9c4cc}
+.add-cat{display:grid;grid-template-columns:1fr auto;gap:8px}
+.add-cat input{min-width:0}

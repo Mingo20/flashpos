@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0B8F5F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>FácilPOS</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/logo-96.png" type="image/png">
+<link rel="apple-touch-icon" href="img/logo-192.png">
+<link rel="stylesheet" href="css/app.css?v=219">
+  <link rel="stylesheet" href="css/pulido.css?v=219">
+<link rel="stylesheet" href="css/fiscal.css?v=219">
+<link rel="stylesheet" href="css/analitica.css?v=219">
+</head>
+<body>
+<div id="app">
+  <header class="top" id="top">
+    <img class="logo" src="img/logo-96.png" alt="FácilPOS" width="40" height="40">
+    <h1 id="title">FácilPOS</h1>
+    <button class="ibtn" id="btnBell" aria-label="Avisos"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg><i class="dot" id="bellDot" hidden></i></button>
+    <button class="ibtn" id="btnMenu" aria-label="Menu"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M9 12h11M4 17h16"/></svg></button>
+    <button class="avatar" id="btnAvatar" aria-label="Perfil" hidden><span id="avatarTxt">D</span></button>
+  </header>
+  <div class="instbar" id="instbar" hidden>
+    <img class="ii" src="img/logo-96.png" alt="" width="38" height="38">
+    <div class="it"><b>Instala FácilPOS</b><span id="instsub">Acceso directo y ventas sin internet</span></div>
+    <button class="dl" id="instbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Descargar</button>
+  </div>
+  <div class="netbar" id="netbar" hidden></div>
+  <main id="view"></main>
+  <div id="float"></div>
+  <nav class="dock" id="dock"></nav>
+</div>
+<div id="layer"></div>
+<div class="toast" id="toast" hidden></div>
+<script>/* captura temprana: el aviso de instalacion puede llegar antes que la app */window.__ppInstallPrompt=null;addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__ppInstallPrompt=e;dispatchEvent(new Event("pp:installable"))});addEventListener("appinstalled",function(){window.__ppInstallPrompt=null;dispatchEvent(new Event("pp:installed"))});</script>
+<script src="js/tenant.js?v=219"></script>
+<script src="js/vista.js?v=219"></script>
+<script src="js/store.js?v=219"></script>
+<script src="js/vendor/forge.min.js"></script>
+<script src="js/vendor/qrcode.js"></script>
+<script src="js/ecf.js?v=219"></script>
+<script src="js/certificacion.js?v=219"></script>
+  <script src="js/rechazos.js?v=219"></script>
+  <script src="js/lote.js?v=219"></script>
+<script src="js/ecf-diario.js"></script>
+  <script src="js/fiscal.js?v=219"></script>
+<script src="js/avisos.js?v=219"></script>
+  <script src="js/cuentas.js?v=219"></script>
+  <script src="js/ventas.js?v=219"></script>
+  <script src="js/respaldo.js?v=219"></script>
+  <script src="js/comprobantes.js?v=219"></script>
+<script src="js/analitica.js?v=219"></script>
+<script src="js/emisores.js?v=219"></script>
+<script src="js/sync.js?v=219"></script>
+<script src="js/catalogo-dr.js?v=219"></script>
+<script src="js/inventario-local.js?v=219"></script>
+<script src="js/memoria.js?v=219"></script>
+<script src="js/interprete.js?v=219"></script>
+<script src="js/voice.js?v=219"></script>
+<script src="js/ticket.js?v=219"></script>
+<script src="js/nubeperfil.js?v=219"></script>
+<script src="js/nubecert.js?v=219"></script>
+<script src="js/nubecert-ui.js?v=219"></script>
+<script src="js/extra.js?v=219"></script>
+<script src="js/dispositivo.js?v=219"></script>
+<script src="js/sound.js?v=219"></script>
+<script src="js/onboarding.js?v=219"></script>
+<script src="js/ruta.js?v=219"></script>
+<script src="js/identidad.js?v=219"></script>
+<script src="js/imgcache.js"></script>
+  <script src="js/negocio.js"></script>
+  <script src="js/app.js?v=219"></script>
+<script src="js/guia.js?v=219"></script>
+<script>
+/* Capa responsive: ocultar navegacion y abrir el buscador central del panel. */
+/* al girar o cambiar de tamano se rehace la navegacion (5 iconos en movil, 8 en PC) */
+var ppT = null;
+var ppW = window.innerWidth;
+addEventListener("resize", function () {
+  /* el teclado del telefono cambia el alto, no el ancho: redibujar aqui cerraba el teclado */
+  if (window.innerWidth === ppW) return;
+  var a = document.activeElement;
+  if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return;
+  ppW = window.innerWidth;
+  clearTimeout(ppT);
+  ppT = setTimeout(function () { if (window.PPUI && window.PPUI.render) window.PPUI.render(); }, 260);
+});
+document.addEventListener("click", function (e) {
+  if (e.target.closest("#pcSearch")) { var b = document.querySelector("#bSearch"); if (b) b.click(); }
+});
+</script>
+<script>
+/* Siempre la ultima version, SIN recargas espurias.
+   La version en ejecucion se deduce del ?v= de la hoja de estilos que ESTA pagina cargo
+   (no de una constante escrita a mano, que se desincronizaba y provocaba recargas en cada
+   apertura: blanco -> interfaz -> blanco). La recarga solo ocurre si de verdad hay una version
+   nueva Y el usuario no esta haciendo nada importante. */
+(function(){
+  if(!("serviceWorker"in navigator))return;
+  var VERSION=(function(){var l=document.querySelector('link[rel="stylesheet"][href*="app.css"]');var m=l&&/[?&]v=(\d+)/.exec(l.getAttribute("href"));return m?m[1]:"";})();
+  var ocupado=function(){
+    var a=document.activeElement;
+    return document.body.classList.contains("grabando")||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))||
+           !!document.querySelector("#tickb .row[data-i]");   /* hay productos en el talonario: no se interrumpe una venta */
+  };
+  /* Actualizacion automatica. Reglas:
+     - Si hay version nueva y NO hay venta en curso: recarga ya (sin que el usuario cierre la app).
+     - Si hay venta en curso: espera, reintenta cada 5 s y recarga apenas quede libre.
+     - Nunca recarga en bucle: un tope por version evita ciclos si algo falla. */
+  var pendiente=false;
+  var hecha=function(v){try{return sessionStorage.getItem("pp:rec:"+v)==="1";}catch(e){return false;}};
+  var marcar=function(v){try{sessionStorage.setItem("pp:rec:"+v,"1");}catch(e){}};
+  var recargarSiLibre=function(nueva){
+    var v=String(nueva||"x");
+    if(hecha(v))return false;
+    if(ocupado()){
+      if(!pendiente){ pendiente=true; var t=setInterval(function(){ if(!ocupado()){ clearInterval(t); pendiente=false; recargarSiLibre(v); } },5000); }
+      return false;
+    }
+    marcar(v); location.reload(); return true;
+  };
+  /* si una version nueva tomo el control, se recarga cuando no haya una venta en curso */
+  var habia=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange",function(){ if(habia)recargarSiLibre("sw"+Date.now()); });
+  var iniciar=function(){
+    navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(reg){
+      var buscar=function(){try{reg.update();}catch(e){}};
+      document.addEventListener("visibilitychange",function(){if(!document.hidden)buscar();});
+      window.addEventListener("online",buscar);
+      setInterval(buscar,3*60*1000);
+      buscar();
+      if(reg.waiting&&habia)reg.waiting.postMessage("activar");
+      reg.addEventListener("updatefound",function(){
+        var w=reg.installing; if(!w)return;
+        w.addEventListener("statechange",function(){ if(w.state==="installed"&&navigator.serviceWorker.controller)w.postMessage("activar"); });
+      });
+    }).catch(function(){});
+    /* comparacion de version contra el servidor, sin cache, al abrir y al volver a la app */
+    var chequear=function(){
+      if(!VERSION)return;
+      fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(v){
+        if(v&&String(v.v)!==VERSION){
+          navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update();}));})
+            .finally(function(){ recargarSiLibre(String(v.v)); });
+        }
+      }).catch(function(){});
+    };
+    document.addEventListener("visibilitychange",function(){if(!document.hidden)chequear();});
+    window.addEventListener("online",chequear);
+    setInterval(chequear,3*60*1000);
+    chequear();
+  };
+  /* el registro no compite con el arranque: espera a que la app este pintada */
+  if(document.readyState==="complete")setTimeout(iniciar,1500); else addEventListener("load",function(){setTimeout(iniciar,1500);});
+})();
+</script>
+</body>
+</html>
