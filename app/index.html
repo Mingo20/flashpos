@@ -9,10 +9,11 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="img/logo-96.png" type="image/png">
 <link rel="apple-touch-icon" href="img/logo-192.png">
-<link rel="stylesheet" href="css/app.css?v=219">
-  <link rel="stylesheet" href="css/pulido.css?v=219">
-<link rel="stylesheet" href="css/fiscal.css?v=219">
-<link rel="stylesheet" href="css/analitica.css?v=219">
+<link rel="stylesheet" href="css/app.css?v=220">
+  <link rel="stylesheet" href="css/pulido.css?v=220">
+<link rel="stylesheet" href="css/fiscal.css?v=220">
+<link rel="stylesheet" href="css/analitica.css?v=220">
+<style id="ac-guarda">html.ac-bloqueado body > *:not(#acFondo){visibility:hidden!important}</style>
 </head>
 <body>
 <div id="app">
@@ -36,44 +37,44 @@
 <div id="layer"></div>
 <div class="toast" id="toast" hidden></div>
 <script>/* captura temprana: el aviso de instalacion puede llegar antes que la app */window.__ppInstallPrompt=null;addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__ppInstallPrompt=e;dispatchEvent(new Event("pp:installable"))});addEventListener("appinstalled",function(){window.__ppInstallPrompt=null;dispatchEvent(new Event("pp:installed"))});</script>
-<script src="js/tenant.js?v=219"></script>
-<script src="js/vista.js?v=219"></script>
-<script src="js/store.js?v=219"></script>
+<script src="js/tenant.js?v=220"></script>
+<script src="js/vista.js?v=220"></script>
+<script src="js/store.js?v=220"></script>
 <script src="js/vendor/forge.min.js"></script>
 <script src="js/vendor/qrcode.js"></script>
-<script src="js/ecf.js?v=219"></script>
-<script src="js/certificacion.js?v=219"></script>
-  <script src="js/rechazos.js?v=219"></script>
-  <script src="js/lote.js?v=219"></script>
+<script src="js/ecf.js?v=220"></script>
+<script src="js/certificacion.js?v=220"></script>
+  <script src="js/rechazos.js?v=220"></script>
+  <script src="js/lote.js?v=220"></script>
 <script src="js/ecf-diario.js"></script>
-  <script src="js/fiscal.js?v=219"></script>
-<script src="js/avisos.js?v=219"></script>
-  <script src="js/cuentas.js?v=219"></script>
-  <script src="js/ventas.js?v=219"></script>
-  <script src="js/respaldo.js?v=219"></script>
-  <script src="js/comprobantes.js?v=219"></script>
-<script src="js/analitica.js?v=219"></script>
-<script src="js/emisores.js?v=219"></script>
-<script src="js/sync.js?v=219"></script>
-<script src="js/catalogo-dr.js?v=219"></script>
-<script src="js/inventario-local.js?v=219"></script>
-<script src="js/memoria.js?v=219"></script>
-<script src="js/interprete.js?v=219"></script>
-<script src="js/voice.js?v=219"></script>
-<script src="js/ticket.js?v=219"></script>
-<script src="js/nubeperfil.js?v=219"></script>
-<script src="js/nubecert.js?v=219"></script>
-<script src="js/nubecert-ui.js?v=219"></script>
-<script src="js/extra.js?v=219"></script>
-<script src="js/dispositivo.js?v=219"></script>
-<script src="js/sound.js?v=219"></script>
-<script src="js/onboarding.js?v=219"></script>
-<script src="js/ruta.js?v=219"></script>
-<script src="js/identidad.js?v=219"></script>
+  <script src="js/fiscal.js?v=220"></script>
+<script src="js/avisos.js?v=220"></script>
+  <script src="js/cuentas.js?v=220"></script>
+  <script src="js/ventas.js?v=220"></script>
+  <script src="js/respaldo.js?v=220"></script>
+  <script src="js/comprobantes.js?v=220"></script>
+<script src="js/analitica.js?v=220"></script>
+<script src="js/emisores.js?v=220"></script>
+<script src="js/sync.js?v=220"></script>
+<script src="js/catalogo-dr.js?v=220"></script>
+<script src="js/inventario-local.js?v=220"></script>
+<script src="js/memoria.js?v=220"></script>
+<script src="js/interprete.js?v=220"></script>
+<script src="js/voice.js?v=220"></script>
+<script src="js/ticket.js?v=220"></script>
+<script src="js/nubeperfil.js?v=220"></script>
+<script src="js/nubecert.js?v=220"></script>
+<script src="js/nubecert-ui.js?v=220"></script>
+<script src="js/extra.js?v=220"></script>
+<script src="js/dispositivo.js?v=220"></script>
+<script src="js/sound.js?v=220"></script>
+<script src="js/onboarding.js?v=220"></script>
+<script src="js/ruta.js?v=220"></script>
+<script src="js/identidad.js?v=220"></script>
 <script src="js/imgcache.js"></script>
   <script src="js/negocio.js"></script>
-  <script src="js/app.js?v=219"></script>
-<script src="js/guia.js?v=219"></script>
+  <script src="js/app.js?v=220"></script>
+<script src="js/guia.js?v=220"></script>
 <script>
 /* Capa responsive: ocultar navegacion y abrir el buscador central del panel. */
 /* al girar o cambiar de tamano se rehace la navegacion (5 iconos en movil, 8 en PC) */
@@ -157,5 +158,6 @@ document.addEventListener("click", function (e) {
   if(document.readyState==="complete")setTimeout(iniciar,1500); else addEventListener("load",function(){setTimeout(iniciar,1500);});
 })();
 </script>
+<script src="js/acceso.js?v=220"></script>
 </body>
 </html>
