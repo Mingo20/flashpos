@@ -158,7 +158,7 @@
   }
 
   function nav(pins) {
-    var items = [["Panel", "ticket"], ["Clientes", "group"], ["Suplidores", "truck2"], ["Completados", "checkdone"], ["Ítems", "items"]];
+    var items = [["Panel", "ticket"], ["Clientes", "group"], ["Suplidores", "truck2"], ["Tickets", "ticket"], ["Ítems", "items"]];
     return mk('<div class="gm-nav">' +
       '<div class="gm-side">' +
         '<div class="gm-brand"><span class="gm-logo"></span><b>FácilPOS</b></div>' +
@@ -168,7 +168,7 @@
         '<small class="gm-grp">Gestion</small>' +
         '<span class="gm-si">' + ic("group", "") + 'Clientes</span>' +
         '<span class="gm-si">' + ic("truck2", "") + 'Suplidores</span>' +
-        '<span class="gm-si">' + ic("checkdone", "") + 'Completados</span>' +
+        '<span class="gm-si">' + ic("ticket", "") + 'Completados</span>' +
         '<small class="gm-grp">Ítems</small>' +
         '<span class="gm-si">' + ic("items", "") + 'Ítems</span>' +
       '</div>' +

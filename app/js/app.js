@@ -70,6 +70,7 @@
     server: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="7" rx="2"/><rect x="3" y="13.5" width="18" height="7" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg>',
     account: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg>',
     gear: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.400 15a1.700 1.700 0 0 0 .3 1.800l.1.1a2 2 0 1 1-2.800 2.800l-.1-.1a1.700 1.700 0 0 0-1.800-.3 1.700 1.700 0 0 0-1 1.500V21a2 2 0 1 1-4 0v-.1a1.700 1.700 0 0 0-1.100-1.500 1.700 1.700 0 0 0-1.800.3l-.1.1a2 2 0 1 1-2.800-2.800l.1-.1a1.700 1.700 0 0 0 .3-1.800 1.700 1.700 0 0 0-1.500-1H3a2 2 0 1 1 0-4h.1a1.700 1.700 0 0 0 1.500-1.100 1.700 1.700 0 0 0-.3-1.800l-.1-.1a2 2 0 1 1 2.800-2.800l.1.1a1.700 1.700 0 0 0 1.800.3H9a1.700 1.700 0 0 0 1-1.500V3a2 2 0 1 1 4 0v.1a1.700 1.700 0 0 0 1 1.500 1.700 1.700 0 0 0 1.800-.3l.1-.1a2 2 0 1 1 2.800 2.800l-.1.1a1.700 1.700 0 0 0-.3 1.800V9a1.700 1.700 0 0 0 1.500 1H21a2 2 0 1 1 0 4h-.1a1.700 1.700 0 0 0-1.500 1z"/></svg>',
+    flash: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12z"/></svg>',
     print: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><rect x="6" y="14" width="12" height="7"/></svg>',
     clock: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
     ok: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>',
@@ -230,6 +231,7 @@
   function stockEtiqueta(p) {
     try {
       if (p && p.tipo === "servicio") return "";            /* un servicio no maneja existencias */
+      if (!stockVisible()) return "";                        /* visualizacion apagada: se oculta sin tocar el control */
       var cc = (typeof cart === "function" ? cart() : db().cart) || {};
       if (cc.stock === false) return "";
       var st = p.stock;
@@ -250,7 +252,7 @@
   /* ---------- Dock ---------- */
   /* Infraestructura vive en el menu lateral y en la barra del PC, no en la del
      telefono: ahi quedaba un rayo suelto debajo de Clientes. */
-  const TABS = [["clientes", "Clientes", "group"], ["proveedores", "Suplidores", "truck2"], ["panel", "Talonario", "ticket"], ["historial", "Completados", "checkdone"], ["catalogo", "Ítems", "items"]];
+  const TABS = [["clientes", "Clientes", "group"], ["proveedores", "Suplidores", "truck2"], ["panel", "Talonario", "ticket"], ["historial", "Tickets", "ticket"], ["catalogo", "Ítems", "items"]];
   function drawDock() {
     const d = $("#dock");
     try { if (localStorage.getItem("produpos.nav.mini") === "1") document.body.classList.add("nav-mini"); } catch (e) {}
@@ -267,9 +269,9 @@
     /* Menu lateral agrupado por secciones desplegables (Cuenta vive dentro de Ajustes) */
     const GRUPOS = [
       { n: "Venta", items: [["panel", "Panel", "ticket"], ["fiscal", "Fiscal", "shield"], ["analitica", "Analitica", "chart"]] },
-      { n: "Gestión", items: [["clientes", "Clientes", "group"], ["proveedores", "Suplidores", "truck2"], ["historial", "Completados", "checkdone"]] },
+      { n: "Gestión", items: [["clientes", "Clientes", "group"], ["proveedores", "Suplidores", "truck2"], ["historial", "Tickets", "ticket"]] },
       { n: "Ítems", items: [["catalogo", "Ítems", "items"]] },
-      { n: "Sistema", items: [["drive", "Drive", "drive"], ["avisos", "Avisos", "bell"], ["soporte", "Soporte", "help"], ["config", "Ajustes", "gear"], ["cuenta", "Cuenta", "account"]] }
+      { n: "Sistema", items: [["drive", "Drive", "drive"], ["avisos", "Avisos", "bell"], ["soporte", "Soporte", "help"], ["config", "Ajustes", "gear"]] }
     ];
     const boton = (k, lb, ic) => k === "panel"
       ? `<button data-t="${k}" class="mid ${tab === k ? "on" : ""}" aria-label="${lb}" title="${lb}"><span class="orb">${I[ic]}</span>${pc ? "<small>Venta</small>" : ""}</button>`
@@ -1040,11 +1042,10 @@
           <button class="cs-mic" id="csMic" data-mic="1" aria-label="Pedido por voz">${I.mic}</button>
           <button class="cs-mic cs-send" id="csSend" type="button" aria-label="Procesar lista" hidden>${I.sendarrow}</button>
           <div class="cs-sws" id="csSws">
-            <label class="cs-vb-sw"><span>e-CF</span><button type="button" class="sw" id="csItbis" aria-label="ITBIS" aria-pressed="false"></button></label>
-            
-            <label class="cs-vb-sw"><span>STOCK</span><button type="button" class="sw" id="csStock" aria-label="Descontar existencias en cada venta" aria-pressed="true"></button></label>
-            <label class="cs-vb-sw" title="Venta Flash: mantener pulsada una tarjeta para venderla"><button type="button" class="sw${flashActivo() ? " on" : ""}" id="csFlash" aria-label="Venta Flash" aria-pressed="${flashActivo() ? "true" : "false"}"></button></label>
-            <label class="cs-vb-sw" title="Imprimir el ticket automaticamente al cobrar"><button type="button" class="sw${autoPrintActivo() ? " on" : ""}" id="csAutoPrint" aria-label="Imprimir ticket automaticamente" aria-pressed="${autoPrintActivo() ? "true" : "false"}"></button></label>
+            <button type="button" class="cs-vb-sw cs-sw-abre" id="csSwImp" title="Opciones de impresora" aria-label="Impresora"><span>${I.print}Imprimir</span><i class="sw${(autoPrintActivo() || impresionManualActiva()) ? " on" : ""}"></i></button>
+            <button type="button" class="cs-vb-sw cs-sw-abre" id="csSwFlash" title="Opciones de Venta Flash" aria-label="Venta Flash"><span>${I.flash}Flash</span><i class="sw${(flashActivo() || flashMultiple()) ? " on" : ""}"></i></button>
+            <button type="button" class="cs-vb-sw cs-sw-abre" id="csSwStock" title="Opciones de stock" aria-label="Stock"><span>${I.items}Stock</span><i class="sw${(stockActivo() || !stockVisible()) ? " on" : ""}"></i></button>
+            <button type="button" class="cs-vb-sw cs-sw-abre" id="csSwEcf" title="Opciones de e-CF" aria-label="e-CF"><span>${I.ticket}e-CF</span><i class="sw${(ecfEnvio() || itbisActivo()) ? " on" : ""}"></i></button>
           </div>
         </div>
       </div>`;
@@ -1056,6 +1057,13 @@
       document.body.append(f);
       try { localStorage.removeItem("produpos.fab.pos"); } catch (_) {}   /* boton fijo: se olvida cualquier posicion arrastrada antes */
     }
+    if (!document.getElementById("csCF")) {
+      const cf = document.createElement("button");
+      cf.type = "button"; cf.id = "csCF"; cf.className = "cs-cf"; cf.hidden = true;
+      cf.innerHTML = `${I.flash}<span>Cobro Flash</span><b id="csCFn">0</b>`;
+      cf.onclick = () => cobroFlash();
+      document.body.append(cf);
+    }
     engancharCatalogo(sh);
     try { engancharBarraVoz(sh); } catch (e) {}
     return sh;
@@ -1065,60 +1073,37 @@
      Una sola fuente de verdad del ITBIS: cart().itbis, la misma que usa el talonario y el cobro. */
   function engancharBarraVoz(sh) {
     const tal = document.getElementById("csTal");
-    const it = sh.querySelector("#csItbis");
     const n = document.getElementById("csTalN");
     const c = (typeof cart === "function" ? cart() : (db().cart || {})) || {};
     const lineas = (c.lines || []).length;
     if (n) { n.textContent = String(lineas); n.hidden = !lineas; }
-    if (it) {
-      it.classList.toggle("on", !!c.itbis);
-      it.onclick = () => {
-        const cc = (typeof cart === "function" ? cart() : db().cart) || (db().cart = { lines: [], itbis: false });
-        cc.itbis = !cc.itbis; S.save();
-        it.classList.toggle("on", cc.itbis);
-        toast(cc.itbis ? "e-CF activado. Se emitirán los e-CF hacia la DGII" : "e-CF desactivado. La emisión automática de e-CF está deshabilitada");
-        if (window.PPFiscal && window.PPFiscal.setActivo) { try { window.PPFiscal.setActivo(cart().itbis); } catch (_) {} }
-        const sw2 = $("#swItbis"); if (sw2) sw2.classList.toggle("on", cart().itbis);
-        render();
-      };
-    }
+    /* Los cuatro interruptores abren su hoja de opciones; ya no cambian nada al tocarlos. */
+    const abre = (id, titulo, filas) => { const b = sh.querySelector("#" + id); if (b) b.onclick = () => { tap(); hojaAjuste(titulo, filas); }; };
+    abre("csSwImp", "Impresora", [
+      { titulo: "Imprimir", detalle: "Permite imprimir desde los botones Imprimir de la app.", get: impresionManualActiva, set: setImpresionManual },
+      { titulo: "Impresión automática", detalle: "El ticket sale solo al confirmar una venta.", get: autoPrintActivo, set: setAutoPrint },
+    ]);
+    abre("csSwFlash", "Venta Flash", [
+      { titulo: "Venta Flash", detalle: "Mantén pulsada una tarjeta para venderla de una vez.", get: flashActivo, set: setFlashActivo },
+      { titulo: "Venta Flash múltiple", detalle: "Cobra varios ítems del talonario con un solo botón.", get: flashMultiple, set: setFlashMultiple },
+    ]);
+    abre("csSwStock", "Stock", [
+      { titulo: "Stock", detalle: "Controla y descuenta existencias en cada venta.", get: stockActivo, set: (v) => { const cc = (typeof cart === "function" ? cart() : db().cart) || (db().cart = { lines: [], itbis: false }); cc.stock = !!v; S.save(); } },
+      { titulo: "Visualización de stock", detalle: "Muestra las existencias en las tarjetas del catálogo.", get: stockVisible, set: setStockVisible },
+    ]);
+    abre("csSwEcf", "e-CF", [
+      { titulo: "Envío de e-CF", detalle: "Genera y envía el comprobante electrónico a la DGII.", get: ecfEnvio, set: setEcfEnvio },
+      { titulo: "Cobro del ITBIS (18 %)", detalle: "Calcula y cobra el impuesto sin emitir e-CF por eso.", get: itbisActivo, set: setItbisActivo },
+    ]);
+    pintarSwitchesPanel();
     /* STOCK: activa/desactiva el descuento automatico de existencias en cada venta.
        Apagado, se vende libremente sin tocar el inventario. Por defecto esta ENCENDIDO (comportamiento de siempre). */
-    const ap = sh.querySelector("#csAutoPrint");
-    if (ap) ap.onclick = () => {
-      const v = !autoPrintActivo();
-      setAutoPrint(v);
-      ap.classList.toggle("on", v);
-      ap.setAttribute("aria-pressed", v ? "true" : "false");
-      toast(v ? "Impresion automatica encendida: el ticket sale al cobrar" : "Impresion automatica apagada");
-      tap();
-    };
-    const rf = sh.querySelector("#csFlash");
-    if (rf) rf.onclick = () => {
-      const v = !flashActivo();
-      setFlashActivo(v);
-      rf.classList.toggle("on", v);
-      rf.setAttribute("aria-pressed", v ? "true" : "false");
-      toast(v ? "Venta Flash encendida: mantén pulsada una tarjeta" : "Venta Flash apagada");
-      tap();
-    };
-    const st = sh.querySelector("#csStock");
-    if (st) {
-      const pinta = () => { const on = stockActivo(); st.classList.toggle("on", on); st.setAttribute("aria-pressed", on ? "true" : "false"); };
-      pinta();
-      st.onclick = () => {
-        const cc = (typeof cart === "function" ? cart() : db().cart) || (db().cart = { lines: [], itbis: false });
-        cc.stock = !stockActivo(); S.save(); pinta();
-        toast(cc.stock ? "Stock activo: cada venta descuenta existencias" : "Stock apagado: la venta no descuenta inventario");
-        tap();
-        try { render(); } catch (_) {}   /* las tarjetas muestran u ocultan las existencias al instante */
-      };
-    }
     if (tal) tal.onclick = () => abrirTalonario();
   }
   /* El descuento de existencias esta activo salvo que el usuario lo apague (cart().stock === false). */
   /* Contador del boton TALONARIO: cuantos productos hay en la venta, siempre al dia, con un pequeno rebote al cambiar. */
   function pintarContadorTalonario(sh) {
+    try { pintarSwitchesPanel(); } catch (_) {}
     sh = sh || document.getElementById("catsheet"); if (!sh) return;
     const el = document.getElementById("csTalN"); if (!el) return;
     const c = (typeof cart === "function" ? cart() : (db().cart || {})) || {};
@@ -1689,7 +1674,7 @@
             return `<button class="pw-cat ${panelCat === c ? "on" : ""}${panelHover === c ? " hover" : ""}" data-cat="${esc(c)}" title="${esc(c)}">
               <span class="pw-cat-im">${im ? `<img src="${esc(im)}" alt="" loading="lazy">` : `<b>${esc(c.slice(0,2).toUpperCase())}</b>`}</span>
               <em>${esc(c)}</em></button>`;
-          }).join("")}<button class="pw-cat ${panelCat === "" ? "on" : ""}${panelHover === "" ? " hover" : ""}" data-cat="" title="Todas"><span class="pw-cat-im"><img src="img/categorias/todos.jpg" alt="" loading="lazy" decoding="async"></span><em>Todas</em></button></div>
+          }).join("")}<button class="pw-cat ${panelCat === "" ? "on" : ""}${panelHover === "" ? " hover" : ""}" data-cat="" title="Todas"><span class="pw-cat-im pw-cat-todas">${I.list}</span><em>Todas</em></button></div>
           <div class="filtro-pop" id="pwfp" hidden>
             <button class="fopt ${panelCat === "" ? "on" : ""}" data-cat="">Todas las categorías ${I.check}</button>
             ${[...new Set((db().products || []).map((p) => p.categoria).filter(Boolean))].sort().map((c) => `<button class="fopt ${panelCat === c ? "on" : ""}" data-cat="${esc(c)}">${esc(c)} ${I.check}</button>`).join("")}
@@ -3582,6 +3567,82 @@
   function flashActivo() { try { const s = db().settings || {}; return s.flash !== false; } catch (_) { return true; } }
   function setFlashActivo(v) { try { const d = db(); d.settings = d.settings || {}; d.settings.flash = !!v; S.save(); } catch (_) {} }
 
+  /* ---------- Ajustes de los interruptores del Panel ----------
+     Cada switch abre una hoja con opciones independientes. Todas viven en
+     db().settings para que sobrevivan al cierre y a la sincronizacion. */
+  function ajustesApp() { try { const d = db(); d.settings = d.settings || {}; return d.settings; } catch (_) { return {}; } }
+  function impresionManualActiva() { return ajustesApp().printManual !== false; }
+  function setImpresionManual(v) { ajustesApp().printManual = !!v; S.save(); }
+  function stockVisible() { return ajustesApp().stockVisible !== false; }
+  function setStockVisible(v) { ajustesApp().stockVisible = !!v; S.save(); }
+  function flashMultiple() { return ajustesApp().flashMultiple === true; }
+  function setFlashMultiple(v) { ajustesApp().flashMultiple = !!v; S.save(); }
+  function ecfEnvio() { try { return !!(window.PPFiscal && window.PPFiscal.activo && window.PPFiscal.activo()); } catch (_) { return false; } }
+  function setEcfEnvio(v) { try { window.PPFiscal.setActivo(!!v); } catch (_) {} }
+  function itbisActivo() { try { return !!(cart() && cart().itbis); } catch (_) { return false; } }
+  function setItbisActivo(v) { try { const c = cart(); c.itbis = !!v; S.save(); } catch (_) {} }
+
+  /* Hoja inferior con filas de interruptor. Cada fila guarda sola y repinta el Panel. */
+  function hojaAjuste(titulo, filas) {
+    const s = sheet(`<div class="sh-h"><h2>${esc(titulo)}</h2><button class="sh-x" id="x">${I.xDown}</button></div>
+      <div class="aj-lista">${filas.map((f, i) => `<div class="aj-fila"><div class="aj-txt"><b>${esc(f.titulo)}</b><span>${esc(f.detalle || "")}</span></div><button type="button" class="sw ${f.get() ? "on" : ""}" data-aj="${i}" aria-pressed="${f.get() ? "true" : "false"}"></button></div>`).join("")}</div>`);
+    s.querySelectorAll("[data-aj]").forEach((b) => {
+      b.onclick = () => {
+        const f = filas[Number(b.dataset.aj)];
+        const v = !f.get();
+        try { f.set(v); } catch (_) {}
+        b.classList.toggle("on", v);
+        b.setAttribute("aria-pressed", v ? "true" : "false");
+        try { if (f.tras) f.tras(v); } catch (_) {}
+        try { pintarSwitchesPanel(); } catch (_) {}
+        try { render(); } catch (_) {}
+        tap();
+      };
+    });
+    return s;
+  }
+
+  /* Estado visual de los cuatro interruptores del Panel. */
+  function pintarSwitchesPanel() {
+    const pinta = (id, on) => { const b = document.getElementById(id); if (b) { b.classList.toggle("on", !!on); b.setAttribute("aria-pressed", on ? "true" : "false"); } };
+    pinta("csSwImp", autoPrintActivo() || impresionManualActiva());
+    pinta("csSwFlash", flashActivo() || flashMultiple());
+    pinta("csSwStock", stockActivo() || !stockVisible());
+    pinta("csSwEcf", ecfEnvio() || itbisActivo());
+    const cf = document.getElementById("csCF");
+    if (cf) { const n = ((cart() && cart().lines) || []).length; cf.hidden = !(flashMultiple() && n >= 2); const q = document.getElementById("csCFn"); if (q) q.textContent = String(n); }
+  }
+
+  /* Cobro Flash: varios items del talonario en un solo clic.
+     Valida existencias, calcula, registra, imprime si toca y emite e-CF si esta activo. */
+  function cobroFlash() {
+    if (Date.now() - (window.__cfLock || 0) < 1500) return;      /* un clic, una venta */
+    const lineas = (cart().lines || []).slice();
+    if (lineas.length < 2) { toast("Cobro Flash necesita dos o mas items en el talonario"); return; }
+    for (const l of lineas) {
+      const p = db().products.find((x) => x.pid === l.pid);
+      if (p && faltaStock(p, l.cant)) { toast("Sin existencias: " + p.nombre); return; }
+      if (!(l.cant > 0)) { toast("Cantidad no valida en " + (l.nombre || "un item")); return; }
+    }
+    window.__cfLock = Date.now();
+    const t = tot();
+    const sale = {
+      vid: S.uid("V"), fecha: new Date().toISOString(),
+      lineas: lineas.map((l) => ({ ...l })),
+      subtotal: t.subtotal, itbis: t.itbis, total: t.total, aplica_itbis: cart().itbis,
+      metodo: "efectivo", cajero: (db().session && db().session.nombre) || "Caja",
+      recibido: t.total, cambio: 0, fecha_pago: "", cliente_id: "", cliente: "", flash: "multiple",
+    };
+    try {
+      registrarCobro(sale);                    /* mismo camino que COBRAR: stock, ticket, e-CF */
+      try { cerrarTalonario(); } catch (_) {}
+      toast("Cobro Flash: venta registrada por " + money2(sale.total));
+    } catch (e) {
+      window.__cfLock = 0;
+      toast("No se pudo registrar la venta. Intenta de nuevo.");
+    }
+  }
+
   function zonaDeVenta(el) {
     if (!el || !el.closest) return false;
     if (el.closest("#cl")) return false;
@@ -3747,6 +3808,7 @@
       <div class="sh-f rcp"><button class="big miniwa" id="wa">${I.wa} <span class="bl">Enviar ticket</span></button><button class="m negro ancho" id="pr" aria-label="Imprimir por Bluetooth">${I.print}<span class="bl">Imprimir</span></button><button class="m" id="img" aria-label="Ticket en imagen" hidden style="display:none">${I.ticket}</button></div>
       <button class="btn sec" id="nw" style="margin-top:14px">Nueva venta</button>`);
     $("#pr", s).onclick = () => {
+      if (!impresionManualActiva()) { toast("La impresión manual está apagada. Actívala en el Panel, en Imprimir."); return; }
       window.PPTicket.imprimirConVentana(window.PPTicket.lineasVenta(sale, db().settings.negocio || "Mi negocio", db().settings.direccion || "", db().settings.telefono || ""), "ticket");
     };
     $("#wa", s).onclick = () => enviarTicketWa(sale, waDeVenta(sale));
@@ -4155,7 +4217,7 @@
        inferior: aqui no se repite. En PC la barra lateral izquierda lo conserva. */
     const items = (esPC() ? [["panel", "Panel", "ticket"]] : []).concat([
       ["clientes", "Clientes", "group"], ["proveedores", "Suplidores", "truck2"],
-      ["historial", "Completados", "checkdone"], ["catalogo", "Ítems", "items"], ["analitica", "Analitica", "chart"],
+      ["historial", "Tickets", "ticket"], ["catalogo", "Ítems", "items"], ["analitica", "Analitica", "chart"],
       ["drive", "Drive", "drive"], ["soporte", "Soporte", "help"], ["config", "Ajustes", "gear"]]);
     const s = sheet(`<div class="sh-h mnu-head"><img class="mnu-logo" src="img/logo-96.png" alt="FácilPOS" width="34" height="34"><h2>FácilPOS</h2><button class="sh-x flecha-lado" id="x" aria-label="Cerrar menu">${I.chev}</button></div>
       <div class="mnu-lista">${items.map(([k, t, ic]) => `<button class="mnu" data-g="${k}"><span class="mi">${I[ic]}</span><span>${t}</span>${I.chev}</button>`).join("")}</div>
@@ -4409,7 +4471,6 @@
       ["Mi negocio", ["negocio", "caja", "impresora"]],
       ["Voz y dictado", ["voz"]],
       ["Facturacion electronica", ["@fiscal", "drive"]],
-      ["Cuenta", ["@cuenta", "admin"]]
     ];
     const porClave = {};
     tarjetas.forEach((t) => { porClave[t[0]] = t; });

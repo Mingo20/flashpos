@@ -4259,3 +4259,34 @@ body.panel-view .top{transition:none!important}
    el fondo y los botones explicitos de cerrar, cancelar o confirmar. */
 .sh-h .sh-x:has(svg.chev-down),.sh-h .sh-x svg.chev-down{pointer-events:none}
 .sh-h .sh-x:has(svg.chev-down){cursor:grab}
+
+/* ---------- Hojas de opciones de los interruptores del Panel ---------- */
+.cs-sws{flex-wrap:wrap}
+.cs-vb-sw.cs-sw-abre{display:inline-flex;align-items:center;gap:7px;background:none;border:0;padding:0;cursor:pointer;
+  font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.cs-vb-sw.cs-sw-abre span{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;letter-spacing:.01em;
+  color:#5c6a63;white-space:nowrap}
+.cs-vb-sw.cs-sw-abre span svg{width:15px;height:15px;flex:none}
+.cs-vb-sw.cs-sw-abre i.sw{pointer-events:none}
+.aj-lista{display:grid;gap:10px;padding:4px 0 6px}
+.aj-fila{display:flex;align-items:center;gap:14px;background:#f4f7f5;border:1.5px solid #e6ece8;border-radius:16px;padding:14px 16px}
+.aj-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.aj-txt b{font-size:15px;color:#0f1f17;font-weight:600}
+.aj-txt span{font-size:12.5px;line-height:1.45;color:#6b7a72}
+.aj-fila .sw{margin-left:auto;flex:none}
+/* boton Cobro Flash: aparece solo con varios items y la opcion activa */
+.cs-cf{position:fixed;right:18px;bottom:88px;z-index:60;display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,#0B8F5F,#1F9D5C);color:#fff;border:0;border-radius:999px;padding:13px 18px;
+  font:700 14.5px/1 var(--font,system-ui,sans-serif);box-shadow:0 12px 28px rgba(11,143,95,.38);cursor:pointer}
+.cs-cf[hidden]{display:none}
+.cs-cf svg{width:18px;height:18px}
+.cs-cf b{background:rgba(255,255,255,.22);border-radius:999px;padding:2px 7px;font-size:12.5px}
+/* icono de lista en el filtro Todas */
+.pw-cat-todas{display:grid;place-items:center;color:#0B8F5F;background:#e8f5ee}
+.pw-cat-todas svg{width:22px;height:22px}
+/* buscadores tipo capsula en todas las pantallas */
+.search,.searchrow .search,.stickbar .search{border-radius:999px}
+.search input{border-radius:999px}
+/* menu lateral: contenedores de iconos redondeados y uniformes */
+.mnu .mi{border-radius:14px}
+.mnu{border-radius:14px}
