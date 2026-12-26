@@ -168,7 +168,7 @@
         '<small class="gm-grp">Gestion</small>' +
         '<span class="gm-si">' + ic("group", "") + 'Clientes</span>' +
         '<span class="gm-si">' + ic("truck2", "") + 'Suplidores</span>' +
-        '<span class="gm-si">' + ic("ticket", "") + 'Completados</span>' +
+        '<span class="gm-si">' + ic("ticket", "") + 'Tickets</span>' +
         '<small class="gm-grp">Ítems</small>' +
         '<span class="gm-si">' + ic("items", "") + 'Ítems</span>' +
       '</div>' +
@@ -370,7 +370,7 @@
         ["Al entrar veras el Panel de venta con el talonario y la rejilla de ítems.",
          "Toca una tarjeta de ítem para agregarla al talonario.",
          "Revisa el total y toca COBRAR para registrar la venta.",
-         "Desde el menu lateral llegas a Ítems, Clientes, Suplidores, Completados y Analitica."],
+         "Desde el menu lateral llegas a Ítems, Clientes, Suplidores, Tickets y Analitica."],
         "Un colmado atiende 40 pedidos al dia: cada venta queda registrada, el inventario baja solo y el cliente puede quedar a credito con fecha de cobro.",
         function () { return M.talonario({ plus: 1, cobrar: 2 }); }),
       G("FácilPOS funciona en cualquier navegador moderno y se instala como aplicacion en el dispositivo. No necesita servidor propio ni instalacion tecnica.",
@@ -446,7 +446,7 @@
         ["Toca COBRAR en la barra del talonario.",
          "Elige Efectivo y escribe el monto recibido si hace falta el cambio.",
          "Toca el boton verde para confirmar el cobro.",
-         "El pedido aparece en Completados y se puede imprimir o enviar por WhatsApp."],
+         "El pedido aparece en Tickets y se puede imprimir o enviar por WhatsApp."],
         "Cliente paga RD$ 1.500 de un total de RD$ 1.345: la app muestra el cambio de RD$ 155 antes de confirmar.",
         function () { return M.cobrar({ uno: 1, tres: 2 }); }),
       G("El cobro a credito deja la deuda a nombre del cliente con fecha de cobro y aviso antes del vencimiento.",
@@ -665,9 +665,9 @@
       G("El ticket se imprime al confirmar la venta o despues, desde el pedido en el historial.",
         ["Confirma el cobro.",
          "Toca Imprimir en la pantalla de venta registrada.",
-         "O abre el pedido en Completados y toca el boton de imprimir.",
+         "O abre el pedido en Tickets y toca el boton de imprimir.",
          "El ticket sale con negocio, ítems, ITBIS y total."],
-        "Si la impresora estaba apagada, el ticket se reimprime despues desde Completados sin rehacer la venta.",
+        "Si la impresora estaba apagada, el ticket se reimprime despues desde Tickets sin rehacer la venta.",
         function () { return M.impresora({}); })
     ],
     /* 11 · Venta por voz */
