@@ -71,6 +71,7 @@
     account: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg>',
     gear: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.400 15a1.700 1.700 0 0 0 .3 1.800l.1.1a2 2 0 1 1-2.800 2.800l-.1-.1a1.700 1.700 0 0 0-1.800-.3 1.700 1.700 0 0 0-1 1.500V21a2 2 0 1 1-4 0v-.1a1.700 1.700 0 0 0-1.100-1.500 1.700 1.700 0 0 0-1.800.3l-.1.1a2 2 0 1 1-2.800-2.800l.1-.1a1.700 1.700 0 0 0 .3-1.800 1.700 1.700 0 0 0-1.500-1H3a2 2 0 1 1 0-4h.1a1.700 1.700 0 0 0 1.500-1.100 1.700 1.700 0 0 0-.3-1.800l-.1-.1a2 2 0 1 1 2.800-2.800l.1.1a1.700 1.700 0 0 0 1.800.3H9a1.700 1.700 0 0 0 1-1.500V3a2 2 0 1 1 4 0v.1a1.700 1.700 0 0 0 1 1.500 1.700 1.700 0 0 0 1.800-.3l.1-.1a2 2 0 1 1 2.800 2.800l-.1.1a1.700 1.700 0 0 0-.3 1.800V9a1.700 1.700 0 0 0 1.500 1H21a2 2 0 1 1 0 4h-.1a1.700 1.700 0 0 0-1.500 1z"/></svg>',
     flash: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12z"/></svg>',
+    pos: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v8.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/><path d="M7.5 10V6.5A2.5 2.5 0 0 1 10 4h4a2.5 2.5 0 0 1 2.5 2.5V10"/><path d="M8 13.5h3.5M8 16.5h8"/><circle cx="16.5" cy="13.8" r=".9"/></svg>',
     print: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><rect x="6" y="14" width="12" height="7"/></svg>',
     clock: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
     ok: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>',
@@ -194,6 +195,23 @@
       }
     }).observe(document.documentElement, { childList: true, subtree: true });
   })();
+
+  /* Subtotal de la tarjeta en vivo: se recalcula con el talonario, no al reiniciar. */
+  function refrescarSub(el) {
+    try {
+      const pid = el && el.dataset ? el.dataset.p : "";
+      if (!pid) return;
+      const ls = (cart().lines || []).filter((l) => l.pid === pid);
+      const cant = ls.reduce((a, l) => a + (Number(l.cant) || 0), 0);
+      const imp = ls.reduce((a, l) => a + (Number(l.cant) || 0) * (Number(l.precio) || 0), 0);
+      let sb = el.querySelector(".sbadge");
+      if (cant > 0) {
+        if (!sb) { sb = document.createElement("i"); sb.className = "sbadge"; el.insertBefore(sb, el.firstChild); }
+        sb.textContent = money(S.round2(imp));
+      } else if (sb) sb.remove();
+    } catch (_) {}
+  }
+
   function pcard(p, extra) {
     return `<button class="pcard" data-p="${esc(p.pid)}" ${extra || ""}>
       <span class="ph">${fotoDe(p)}</span>
@@ -252,7 +270,7 @@
   /* ---------- Dock ---------- */
   /* Infraestructura vive en el menu lateral y en la barra del PC, no en la del
      telefono: ahi quedaba un rayo suelto debajo de Clientes. */
-  const TABS = [["clientes", "Clientes", "group"], ["proveedores", "Suplidores", "truck2"], ["panel", "Talonario", "ticket"], ["historial", "Tickets", "ticket"], ["catalogo", "Ítems", "items"]];
+  const TABS = [["clientes", "Clientes", "group"], ["proveedores", "Suplidores", "truck2"], ["panel", "Talonario", "pos"], ["historial", "Tickets", "ticket"], ["catalogo", "Ítems", "items"]];
   function drawDock() {
     const d = $("#dock");
     try { if (localStorage.getItem("produpos.nav.mini") === "1") document.body.classList.add("nav-mini"); } catch (e) {}
@@ -268,7 +286,7 @@
     const contraer = pc ? `<button class="dock-fold" id="dockFold" title="Contraer barra" aria-label="Contraer barra"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span>Contraer</span></button>` : "";
     /* Menu lateral agrupado por secciones desplegables (Cuenta vive dentro de Ajustes) */
     const GRUPOS = [
-      { n: "Venta", items: [["panel", "Panel", "ticket"], ["fiscal", "Fiscal", "shield"], ["analitica", "Analitica", "chart"]] },
+      { n: "Venta", items: [["panel", "Panel", "pos"], ["fiscal", "Fiscal", "shield"], ["analitica", "Analitica", "chart"]] },
       { n: "Gestión", items: [["clientes", "Clientes", "group"], ["proveedores", "Suplidores", "truck2"], ["historial", "Tickets", "ticket"]] },
       { n: "Ítems", items: [["catalogo", "Ítems", "items"]] },
       { n: "Sistema", items: [["drive", "Drive", "drive"], ["avisos", "Avisos", "bell"], ["soporte", "Soporte", "help"], ["config", "Ajustes", "gear"]] }
@@ -389,7 +407,8 @@
     const pinta = (q) => {
       const t = String(q || "").toLowerCase().trim();
       const lista = av.filter((a) => (!avFiltro || a.tipo === avFiltro) &&
-        (!t || String(a.s.cliente || "sin cliente").toLowerCase().includes(t)));
+        (!t || String(a.s.cliente || "sin cliente").toLowerCase().includes(t)))
+        .slice().sort((x, y) => String(y.s.fecha_pago || "").localeCompare(String(x.s.fecha_pago || "")));
       $("#avLista").innerHTML = lista.length ? lista.map(fila).join("")
         : '<div class="card"><div class="cnt" style="text-align:center;padding:26px 10px">No hay notificaciones que coincidan.</div></div>';
       $$(".aviso", $("#avLista")).forEach((b) => (b.onclick = () => {
@@ -1058,10 +1077,13 @@
       try { localStorage.removeItem("produpos.fab.pos"); } catch (_) {}   /* boton fijo: se olvida cualquier posicion arrastrada antes */
     }
     if (!document.getElementById("csCF")) {
-      const cf = document.createElement("button");
-      cf.type = "button"; cf.id = "csCF"; cf.className = "cs-cf"; cf.hidden = true;
-      cf.innerHTML = `${I.flash}<span>Cobro Flash</span><b id="csCFn">0</b>`;
-      cf.onclick = () => cobroFlash();
+      const cf = document.createElement("div");
+      cf.id = "csCF"; cf.className = "cs-cf"; cf.hidden = true;
+      cf.innerHTML = `<input id="csCFr" class="cf-in" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Recibido" aria-label="Monto recibido del cliente"><button type="button" id="csCFp" class="cf-pay" aria-label="Cobrar con Cobro Flash"><span class="cf-lbl">Cobrar</span><b id="csCFt">RD$0.00</b><em id="csCFd" class="cf-dev" hidden></em></button>`;
+      const inp = cf.querySelector("#csCFr");
+      inp.addEventListener("input", pintarCobroFlash);
+      inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); cobroFlash(); } });
+      cf.querySelector("#csCFp").onclick = () => cobroFlash();
       document.body.append(cf);
     }
     engancharCatalogo(sh);
@@ -1487,10 +1509,19 @@
       csScroll = 0;
       /* Confirmacion inmediata en la propia tarjeta */
       const ya = Number(b.querySelector(".qbadge") ? b.querySelector(".qbadge").textContent : 0) || 0;
+      const pintarSub = () => {
+        const q = Number(String((b.querySelector(".qbadge") || {}).textContent || 0).replace(/[^0-9.]/g, "")) || 0;
+        let sb = b.querySelector(".sbadge");
+        if (!q) { if (sb) sb.remove(); return; }
+        if (!sb) { sb = document.createElement("i"); sb.className = "sbadge"; b.insertBefore(sb, b.firstChild); }
+        const pr = Number(p.precio) || 0;
+        sb.textContent = money(S.round2(q * pr));
+      };
       b.classList.add("sel");
       let badge = b.querySelector(".qbadge");
       if (!badge) { badge = document.createElement("i"); badge.className = "qbadge"; b.insertBefore(badge, b.firstChild); }
       badge.textContent = ya + 1;
+      refrescarSub(b);
       b.setAttribute("aria-pressed", "true");
       requestAnimationFrame(() => { try { render(); } catch (err) {} });
     });
@@ -1586,6 +1617,7 @@
         let b = el.querySelector(".qbadge");
         if (sel) { if (!b) { b = document.createElement("i"); b.className = "qbadge"; el.insertBefore(b, el.firstChild); } b.textContent = num(c); }
         else if (b) b.remove();
+        refrescarSub(el);
       }
       if (!entraOSale && !fuera) { _gCant = tal; return; }   /* solo cantidades: listo */
     }
@@ -1674,7 +1706,7 @@
             return `<button class="pw-cat ${panelCat === c ? "on" : ""}${panelHover === c ? " hover" : ""}" data-cat="${esc(c)}" title="${esc(c)}">
               <span class="pw-cat-im">${im ? `<img src="${esc(im)}" alt="" loading="lazy">` : `<b>${esc(c.slice(0,2).toUpperCase())}</b>`}</span>
               <em>${esc(c)}</em></button>`;
-          }).join("")}<button class="pw-cat ${panelCat === "" ? "on" : ""}${panelHover === "" ? " hover" : ""}" data-cat="" title="Todas"><span class="pw-cat-im pw-cat-todas">${I.list}</span><em>Todas</em></button></div>
+          }).join("")}<button class="pw-cat ${panelCat === "" ? "on" : ""}${panelHover === "" ? " hover" : ""}" data-cat="" title="Todas"><span class="pw-cat-im pw-cat-todas">${I.items}</span><em>Todas</em></button></div>
           <div class="filtro-pop" id="pwfp" hidden>
             <button class="fopt ${panelCat === "" ? "on" : ""}" data-cat="">Todas las categorías ${I.check}</button>
             ${[...new Set((db().products || []).map((p) => p.categoria).filter(Boolean))].sort().map((c) => `<button class="fopt ${panelCat === c ? "on" : ""}" data-cat="${esc(c)}">${esc(c)} ${I.check}</button>`).join("")}
@@ -1835,6 +1867,7 @@
           if (!b) { b = document.createElement("i"); b.className = "qbadge"; el.insertBefore(b, el.firstChild); }
           if (b.textContent !== String(cant)) b.textContent = cant;
         } else if (b) b.remove();
+        refrescarSub(el);
         const aria = sel ? "true" : "false";
         if (el.getAttribute("aria-pressed") !== aria) el.setAttribute("aria-pressed", aria);
       });
@@ -3609,23 +3642,63 @@
     pinta("csSwFlash", flashActivo() || flashMultiple());
     pinta("csSwStock", stockActivo() || !stockVisible());
     pinta("csSwEcf", ecfEnvio() || itbisActivo());
-    const cf = document.getElementById("csCF");
-    if (cf) { const n = ((cart() && cart().lines) || []).length; cf.hidden = !(flashMultiple() && n >= 2); const q = document.getElementById("csCFn"); if (q) q.textContent = String(n); }
+    pintarCobroFlash();
   }
 
   /* Cobro Flash: varios items del talonario en un solo clic.
      Valida existencias, calcula, registra, imprime si toca y emite e-CF si esta activo. */
+
+  /* ---- Cobro Flash: barra de cobro rapido junto al talonario ----
+     Muestra lo recibido a la izquierda, el total a la derecha y la devolucion en vivo. */
+  function hayHojaAbierta() {
+    try {
+      const hs = document.querySelectorAll(".sheet, .hoja, .sh, .sheet-bg");
+      for (const h of hs) {
+        const r = h.getBoundingClientRect();
+        const e = getComputedStyle(h);
+        if (r.height > 8 && e.display !== "none" && e.visibility !== "hidden" && Number(e.opacity) > 0.05) return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+  function pintarCobroFlash() {
+    const cf = document.getElementById("csCF");
+    if (!cf) return;
+    const n = ((cart() && cart().lines) || []).length;
+    const soloPanel = document.body.classList.contains("panel-view");
+    const tapado = document.body.classList.contains("tal-open") || document.body.classList.contains("tal-prep") || hayHojaAbierta();
+    cf.hidden = !(flashMultiple() && n >= 1 && soloPanel && !tapado);
+    if (cf.hidden) return;
+    const t = tot().total;
+    const tb = document.getElementById("csCFt");
+    if (tb) tb.textContent = money(t);
+    const inp = document.getElementById("csCFr");
+    const dev = document.getElementById("csCFd");
+    const rec = inp ? Number(String(inp.value || "").replace(",", ".")) : 0;
+    if (dev) {
+      if (rec > 0 && rec >= t) { dev.hidden = false; dev.textContent = "Devuelta " + money(S.round2(rec - t)); dev.classList.add("ok"); }
+      else if (rec > 0) { dev.hidden = false; dev.textContent = "Faltan " + money(S.round2(t - rec)); dev.classList.remove("ok"); }
+      else { dev.hidden = true; }
+    }
+  }
+
   function cobroFlash() {
     if (Date.now() - (window.__cfLock || 0) < 1500) return;      /* un clic, una venta */
     const lineas = (cart().lines || []).slice();
-    if (lineas.length < 2) { toast("Cobro Flash necesita dos o mas items en el talonario"); return; }
+    if (lineas.length < 1) { toast("Agrega al menos un ítem para cobrar"); return; }
     for (const l of lineas) {
       const p = db().products.find((x) => x.pid === l.pid);
       if (p && faltaStock(p, l.cant)) { toast("Sin existencias: " + p.nombre); return; }
       if (!(l.cant > 0)) { toast("Cantidad no valida en " + (l.nombre || "un item")); return; }
     }
-    window.__cfLock = Date.now();
+    const inpR = document.getElementById("csCFr");
+    const recibido = inpR ? Number(String(inpR.value || "").replace(",", ".")) : 0;
     const t = tot();
+    if (recibido > 0 && recibido < t.total) {
+      toast("Faltan " + money(S.round2(t.total - recibido)) + " para cubrir el total");
+      return;
+    }
+    window.__cfLock = Date.now();
     const sale = {
       vid: S.uid("V"), fecha: new Date().toISOString(),
       lineas: lineas.map((l) => ({ ...l })),
@@ -4215,7 +4288,7 @@
     /* Inventario va justo debajo de Pedidos */
     /* En tablet y movil vertical el Panel se abre desde el icono central de la barra
        inferior: aqui no se repite. En PC la barra lateral izquierda lo conserva. */
-    const items = (esPC() ? [["panel", "Panel", "ticket"]] : []).concat([
+    const items = (esPC() ? [["panel", "Panel", "pos"]] : []).concat([
       ["clientes", "Clientes", "group"], ["proveedores", "Suplidores", "truck2"],
       ["historial", "Tickets", "ticket"], ["catalogo", "Ítems", "items"], ["analitica", "Analitica", "chart"],
       ["drive", "Drive", "drive"], ["soporte", "Soporte", "help"], ["config", "Ajustes", "gear"]]);
@@ -4458,8 +4531,7 @@
       ["caja", "Caja y acceso", ses ? (ses.nombre + " · " + ses.rol) : "Sin sesion iniciada", "PIN, avisos, impresora y sesion"],
       ["impresora", "Ajustes de impresora", "Tickets y stickers termicos", "Texto, papel y ticket de prueba"],
       ["voz", "Voz", (window.PPVoice && window.PPVoice.modoEscucha ? ({ navegador: "Dictado del navegador", puter: "Whisper mediante Puter" }[window.PPVoice.modoEscucha()] || "Dictado del navegador") : "En la nube"), "Como entiende FácilPOS lo que dictas"],
-      ["@fiscal", "Fiscal", "Facturacion electronica e-CF", "Comprobantes, certificado y DGII"],
-      ["@cuenta", "Cuenta", ses ? (ses.nombre || "Mi cuenta") : "Mi cuenta", "Perfil, negocio y acceso"]
+      ["@fiscal", "Fiscal", "Facturacion electronica e-CF", "Comprobantes, certificado y DGII"]
     ];
     const _rp = (window.PPRespaldo && window.PPRespaldo.estado) ? window.PPRespaldo.estado() : null;
     tarjetas.splice(6, 0, ["drive", "Google Drive",
